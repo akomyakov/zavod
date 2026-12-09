@@ -49,10 +49,10 @@ export function AdminView({ overview, journal, check }: AdminViewProps) {
           ))}
         </ul>
       </section>
-      <section className="markdown" aria-label="Project overview">
+      <section className="markdown" aria-label="Обзор проекта">
         <ReactMarkdown>{overview}</ReactMarkdown>
       </section>
-      <section className="markdown" aria-label="Journal">
+      <section className="markdown" aria-label="Журнал решений">
         <ReactMarkdown>{journal}</ReactMarkdown>
       </section>
     </main>

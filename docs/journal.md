@@ -1,28 +1,39 @@
-# Journal
+# Журнал решений
 
-Decisions and why. Append-only, newest entries first. A decision gets a stable name after the ⚖️ sign and three fields: decided, rejected, owner's words. Thinking that is not a decision goes in as a plain entry with a date and the author.
+Новые записи добавляются сверху. У решения есть постоянный идентификатор после знака ⚖️ и три поля: «Решили», «Отклонили» и «Слова владельца». Рассуждения без решения оформляются обычной записью с датой и автором.
 
-## 2026-12-09 16:34 · Codex · ⚖️ start-admin-with-operations · Open the operations dashboard first
+## 2026-12-09 17:04 · Codex · ⚖️ russian-project-docs · Вести проект на русском языке
 
-**Decided.** Start at /admin with a compact production dashboard and demo data. Put project records and the check result in the Documents tab.
+**Решили.** Инструкции, документация и общение с владельцем ведутся на русском. Команды, пути, идентификаторы и оригиналы цитат сохраняются.
 
-**Rejected.** Connecting publishing and analytics accounts for the first screen. Revisit integration once the respective account and data source are available.
+**Отклонили.** Вести рабочие инструкции на английском языке.
 
-**Owner's words.** "приступай к коду, стартовый экран по адресу /admin"
+**Слова владельца.** «Мне надо, чтобы инструкции были на русском языке. Все, что не касается кода. И общайся со мной на русском языке.»
 
-## 2026-12-09 15:56 · Codex · ⚖️ wire-convex-without-login · Prepare Convex and leave activation to the owner
+## 2026-12-09 16:34 · Codex · ⚖️ start-admin-with-operations · Открывать производственный пульт первым
 
-**Decided.** Installed Convex, added an empty schema and configured a client provider that lets the app run with an unset URL. The local environment example lists both Convex variables.
+**Решили.** По адресу `/admin` открывается компактный производственный пульт с демонстрационными данными. Документы проекта и итог проверки находятся во вкладке «Документы».
 
-**Rejected.** Signing in, provisioning a cloud deployment or generating server types during this setup. The owner can run
-px convex dev from the repository and sign in when the database is needed. Server functions can be added when there is a deployment.
+**Отклонили.** Подключение аккаунтов публикации и аналитики для первого экрана. К интеграциям вернёмся, когда будут доступны аккаунты и источники данных.
 
-**Owner's words.** "Do not run the Convex login: it creates a cloud deployment on the human's account, and that is an access decision."
+**Слова владельца.** «приступай к коду, стартовый экран по адресу /admin»
 
-## 2026-12-09 15:51 · Codex · ⚖️ adopt-spec-driven-company · The truth lives in docs, agents execute, status is visible
+## 2026-12-09 15:56 · Codex · ⚖️ wire-convex-without-login · Подготовить Convex и оставить активацию владельцу
 
-**Decided.** This project runs as a Spec-Driven Company. Rules live in `AGENTS.md`. The truth lives in `docs/`: this journal for decisions, `README.md` for the one-page summary, one file per zone for how things work. Agents work in branches, write the spec before the code, run the check before every commit, and stop at money, keys, personal data and anything published outside.
+**Решили.** Установили Convex, добавили пустую схему и настроили клиентский провайдер. Приложение работает с пустым URL. В примере локального окружения перечислены обе переменные Convex.
 
-**Rejected.** Keeping the truth in chat history and in people's heads. It does not survive a new agent session or a new person.
+**Отклонили.** Вход в аккаунт, создание облачного развёртывания и генерацию серверных типов при первой настройке. Когда понадобится база, владелец может выполнить `npx convex dev` в репозитории и войти. Серверные функции можно добавить после развёртывания.
 
-**Owner's words.** "Answer in the language of this prompt."
+**Слова владельца.** “Do not run the Convex login: it creates a cloud deployment on the human's account, and that is an access decision.”
+
+Перевод цитаты: «Не запускай вход в Convex. Это создаст облачное развёртывание в аккаунте владельца, а решение о доступе принимает он».
+
+## 2026-12-09 15:51 · Codex · ⚖️ adopt-spec-driven-company · Хранить требования и решения в документах
+
+**Решили.** Проект работает по подходу Spec-Driven Company. Общие правила записаны в `AGENTS.md`. В `docs/` находятся журнал решений, одностраничный обзор в `README.md` и описание действующих правил по разделам. Агенты работают в ветках, пишут спецификацию до кода, запускают проверку перед коммитом и останавливаются перед действиями с деньгами, ключами, персональными данными или внешней публикацией.
+
+**Отклонили.** Хранение решений только в переписке и памяти участников. Это мешает передаче работы между сессиями и людьми.
+
+**Слова владельца.** “Answer in the language of this prompt.”
+
+Перевод цитаты: «Ответь на языке этого запроса».

@@ -3,7 +3,7 @@ import "./globals.css";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <body>
         <ProjectConvexProvider>{children}</ProjectConvexProvider>
       </body>

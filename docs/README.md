@@ -1,34 +1,36 @@
 # codex
 
-## What this is
+## Что это за проект
 
-Завод is a short-video production studio for bringing traffic to vibecoding.tech, starting with Instagram Reels.
+«Завод» создаёт короткие видео, чтобы приводить аудиторию на vibecoding.tech, начиная с Instagram Reels.
 
-## Decisions
+## Решения
 
-Decisions live in [the journal](journal.md), newest first, each with a stable name.
+Решения записаны в [журнале](journal.md), от новых к старым. У каждого есть постоянный идентификатор.
 
-- ⚖️ wire-convex-without-login — prepare the database integration and leave activation to the owner.
-- ⚖️ adopt-spec-driven-company — keep the project spec, decisions and status visible.
+- ⚖️ russian-project-docs — рабочие инструкции, документация и общение с владельцем на русском.
+- ⚖️ start-admin-with-operations — первым экраном админки становится производственный пульт.
+- ⚖️ wire-convex-without-login — интеграция с базой подготовлена, её активирует владелец.
+- ⚖️ adopt-spec-driven-company — спецификация, решения и статус проекта доступны команде.
 
-## Where things are
+## Где что лежит
 
-- `docs/` contains the spec, journal and [references](refs.md).
-- `AGENTS.md` records the stack, check and development commands.
-- `app/` contains the Next.js App Router pages. `convex/schema.ts` defines an empty database schema.
-- `.env.local` holds local secrets and stays out of Git. `.env.local.example` names the expected variables.
+- `docs/` содержит спецификацию, журнал и [референсы](refs.md).
+- В `AGENTS.md` записаны правила, стек и команды проверки и запуска.
+- В `app/` находятся страницы Next.js App Router. В `convex/schema.ts` описана пустая схема базы.
+- Локальные секреты хранятся в `.env.local`. Git игнорирует этот файл. В `.env.local.example` указаны имена переменных.
 
-## Local setup
+## Запуск и проверка
 
-1. Open the homepage to see the project name, product description and admin link.
-2. Run `pnpm check` to check formatting, lint, generate route types, check TypeScript and run the Node test. The test verifies the sign-in redirect and the authenticated decisions list.
-3. Sign in at `/admin` to open the operations dashboard. Use Documents for the spec, journal, dated decisions and check result.
-4. The app runs with an unset Convex URL. The owner activates Convex when the database is needed. Vercel is the deployment target.
+1. Открой главную страницу. На ней есть название, краткое описание и ссылка на админку.
+2. Выполни `pnpm check`. Команда проверяет формат и код, генерирует типы маршрутов, проверяет TypeScript и запускает тест в Node.js. Тест проверяет вход, пульт и список решений.
+3. Войди по адресу `/admin`, чтобы открыть производственный пульт. Спецификация, журнал, список решений с датами и итог проверки находятся во вкладке «Документы».
+4. Приложение запускается с пустым URL Convex. Базу активирует владелец, когда она понадобится. Целевая площадка развёртывания — Vercel.
 
-## Zones
+## Разделы
 
-- [Admin](admin.md) covers access, inputs and status.
+- [Админка](admin.md) — доступ, данные и состояние производственного пульта.
 
-## Status
+## Состояние
 
-The local admin shows a demo production queue and format metrics. The publishing and analytics integrations are planned.
+Локальная админка показывает демонстрационную очередь и метрики форматов. Интеграции публикации и аналитики запланированы.
