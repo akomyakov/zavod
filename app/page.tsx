@@ -9,7 +9,7 @@ export default async function HomePage() {
   )?.[1];
 
   return (
-    <main className="space-y-4">
+    <main className="mx-auto max-w-3xl space-y-4 px-6 py-12 leading-relaxed">
       <h1 className="text-4xl font-semibold">{name}</h1>
       <p>{description}</p>
       <Link href="/admin" prefetch={false}>
