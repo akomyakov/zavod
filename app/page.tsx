@@ -1,0 +1,20 @@
+import Link from "next/link";
+import { readDoc } from "../lib/project-docs";
+
+export default async function HomePage() {
+  const overview = await readDoc("README");
+  const name = overview.match(/^# (.+)$/m)?.[1];
+  const description = overview.match(
+    /^## What this is\r?\n\s*([^\r\n]+)/m,
+  )?.[1];
+
+  return (
+    <main className="space-y-4">
+      <h1 className="text-4xl font-semibold">{name}</h1>
+      <p>{description}</p>
+      <Link href="/admin" prefetch={false}>
+        Admin
+      </Link>
+    </main>
+  );
+}

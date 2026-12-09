@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900;
+  }
+
+  a {
+    @apply text-blue-700 underline underline-offset-2;
+  }
+}
+
+@layer components {
+  .markdown :where(h1, h2, h3, h4, h5, h6) {
+    @apply mt-4 font-semibold;
+  }
+
+  .markdown :where(p, ul, ol) {
+    @apply my-2;
+  }
+
+  .markdown ul {
+    @apply list-disc pl-6;
+  }
+
+  .markdown ol {
+    @apply list-decimal pl-6;
+  }
+
+  .markdown pre {
+    @apply overflow-x-auto;
+  }
+}
