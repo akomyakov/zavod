@@ -18,3 +18,8 @@
 - Референс владельца — компактная навигация, сводка метрик, очередь рядом с карточкой ролика и список задач, требующих внимания.
 - [Управление видео в YouTube Studio](https://support.google.com/youtube/answer/10947284?hl=en) — список роликов с поиском, фильтрами по состоянию и карточкой выбранного видео.
 - [Приоритеты предупреждений в рекомендациях NASA](https://human-factors.arc.nasa.gov/publications/NASA_TM_20205010986.pdf#page=81) — заметные сбои и нужное действие рядом с каждым предупреждением.
+
+## Публичная витрина
+
+- [Статический экспорт Next.js](https://nextjs.org/docs/app/guides/static-exports) — сборка HTML и клиентского кода для площадки без сервера приложения.
+- [Источник публикации GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) — отдельная ветка со статическими файлами.
