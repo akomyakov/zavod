@@ -367,7 +367,7 @@ function VideoDetails({
   );
 }
 
-export function Dashboard() {
+export function Dashboard({ preview = false }: { preview?: boolean } = {}) {
   const [queue, setQueue] = useState(videos);
   const [selectedId, setSelectedId] = useState("042");
   const [filter, setFilter] = useState<Filter>("all");
@@ -465,7 +465,7 @@ export function Dashboard() {
     >
       <header className={styles.header}>
         <div className={styles.toolbar}>
-          <Link className={styles.brand} href="/admin">
+          <Link className={styles.brand} href={preview ? "/" : "/admin"}>
             <Factory />
             <span>ЗАВОД</span>
           </Link>
@@ -543,15 +543,20 @@ export function Dashboard() {
             >
               Публикации
             </button>
-            <Link className={styles.navItem} href="/admin?view=documents">
+            <Link
+              className={styles.navItem}
+              href={preview ? "/documents" : "/admin?view=documents"}
+            >
               Документы
             </Link>
           </nav>
-          <form action="/logout" method="post">
-            <button type="submit" className={styles.textButton}>
-              Выйти
-            </button>
-          </form>
+          {!preview && (
+            <form action="/logout" method="post">
+              <button type="submit" className={styles.textButton}>
+                Выйти
+              </button>
+            </form>
+          )}
         </div>
       </header>
 
