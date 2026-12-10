@@ -1,14 +1,20 @@
-# References
+# Референсы
 
-## Framework and integration
+## Фреймворк и интеграции
 
-- [Next.js authentication guide](https://nextjs.org/docs/app/guides/authentication) — check signed sessions in Proxy before access and use a separate login page.
-- [Convex Next.js quickstart](https://docs.convex.dev/quickstart/nextjs) — place the client provider at the layout boundary.
-- [GDS decision records](https://gds-way.digital.cabinet-office.gov.uk/standards/architecture-decisions.html) — record named decisions with their rationale in version control.
+- [Руководство по входу в Next.js](https://nextjs.org/docs/app/guides/authentication) — проверка подписи сессии в Proxy и отдельная страница входа.
+- [Быстрый старт Convex для Next.js](https://docs.convex.dev/quickstart/nextjs) — подключение клиентского провайдера на уровне общей раскладки.
+- [Запись архитектурных решений GDS](https://gds-way.digital.cabinet-office.gov.uk/standards/architecture-decisions.html) — постоянные имена решений и причины выбора под контролем версий.
 
-## Presentation
+## Представление информации
 
-- [Smithsonian exhibit label guidelines](https://exhibits.si.edu/wp-content/uploads/2016/02/SIE-Guidelines-for-Label-writers.pdf) — give the home page a title and one sentence that stands on its own.
-- [Alistair Cockburn on information radiators](https://athena.ecs.csus.edu/~buckley/CSc231_files/ACockburn_Agile_SW_Development_Ch3.pdf#page=8) — keep the current check result visible alongside the project records.
+- [Рекомендации Смитсоновского института по этикеткам выставок](https://exhibits.si.edu/wp-content/uploads/2016/02/SIE-Guidelines-for-Label-writers.pdf) — заголовок и одно предложение о проекте на главной странице.
+- [Алистер Коберн о видимых показателях](https://athena.ecs.csus.edu/~buckley/CSc231_files/ACockburn_Agile_SW_Development_Ch3.pdf#page=8) — результат последней проверки рядом с документами проекта.
 
-Each reference puts the essential information at the point where someone needs it.
+Эти примеры показывают важную информацию там, где она нужна для следующего действия.
+
+## Производственный пульт
+
+- Референс владельца — компактная навигация, сводка метрик, очередь рядом с карточкой ролика и список задач, требующих внимания.
+- [Управление видео в YouTube Studio](https://support.google.com/youtube/answer/10947284?hl=en) — список роликов с поиском, фильтрами по состоянию и карточкой выбранного видео.
+- [Приоритеты предупреждений в рекомендациях NASA](https://human-factors.arc.nasa.gov/publications/NASA_TM_20205010986.pdf#page=81) — заметные сбои и нужное действие рядом с каждым предупреждением.

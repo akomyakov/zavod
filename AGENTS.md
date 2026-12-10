@@ -1,167 +1,164 @@
 # AGENTS.md
 
-Rules for every agent working in this repository. Read this file first: it is the map.
+Общие правила для агентов, которые работают в этом репозитории. Начинай с этого файла.
 
-Spec-Driven Company (SDC) in one line: the truth lives in written specs, agents execute them, and status is visible without asking anyone.
+В Spec-Driven Company (SDC) требования и решения зафиксированы в спецификациях, агенты выполняют работу, а её состояние видно без дополнительных вопросов.
 
-## Before anything: classify the task
+## Определи вид задачи
 
-Every task is one of three kinds. Decide before reading files or touching git.
+Прежде чем читать файлы или выполнять команды Git, определи вид задачи.
 
-1. **Talk.** Explain, discuss, advise. Do not touch git.
-2. **Read.** Read files, change nothing. Update `main` first, then read.
-3. **Write.** Anything that may change the repository, including one line of docs. Preflight, own worktree, never write to `main`.
+1. **Обсуждение.** Объясняй, обсуждай и советуй. Git для этого не нужен.
+2. **Чтение.** Читай файлы без изменений. Сначала обнови `main`.
+3. **Изменение.** Любая задача, которая может изменить репозиторий, включая правку одной строки документации. Проведи предварительную проверку и работай в отдельном рабочем дереве.
 
-## Where the truth lives
+## Где искать правила и решения
 
-- `docs/README.md` — one page: what this project is, the decisions made, where things are.
-- `docs/journal.md` — decisions and why: what was decided, what was rejected, in whose words. Append-only, newest first.
-- `docs/<name>.md` — any other file the project needs: how one part of it works right now, such as deploy, the admin page or mail. One rule, written once, edited by replacement.
+- `docs/README.md` — одна страница о проекте, ключевых решениях и расположении файлов.
+- `docs/journal.md` — журнал решений и их причин. Здесь видно, что решили, что отклонили и чьими словами это описано. Записи добавляются сверху.
+- `docs/<name>.md` — действующее описание отдельной части проекта, например развёртывания, админки или почты. У каждого правила одно место. При изменении правила замени прежний текст.
 
-Runtime files sit next to this one and add, never weaken: `CLAUDE.md` points Claude Code here; `CODEX.md` carries what is specific to Codex. Where they disagree with this file, this file wins.
+Соседние файлы дополняют эти правила. `CLAUDE.md` направляет Claude Code сюда, а `CODEX.md` описывает особенности Codex. При расхождениях следуй этому файлу.
 
-The pair at the root of `docs/` belongs to the whole project. Every subfolder of `docs/` carries its own pair: `README.md` (the summary of the folder) and `journal.md` (the thinking behind it). A new folder is born with both. Such a file is born with its first rule; do not create empty ones.
+Пара файлов в корне `docs/` относится ко всему проекту. В каждой подпапке документации есть свои `README.md` с обзором и `journal.md` с объяснением решений. Создавай оба при появлении папки и сразу добавляй первую содержательную запись.
 
-A third file is optional: `refs.md`, the register of references a zone took its frames from. It appears with the first reference and is never created empty. One line per reference, `[name](address) — what we take from it`, grouped by what the donor does best, with a short note at the end on what the strong ones have in common. New references are appended; a folder never gets a second file of references.
+При появлении первого референса добавь необязательный файл `refs.md`. Одна строка на референс в формате `[название](адрес) — что мы берём`. Группируй ссылки по тому, что в них сделано лучше всего. В конце кратко объясни, что общего у сильных примеров. Новые ссылки пополняют тот же файл.
 
-If a rule is not written at an address, it does not exist. "Ask the person who remembers" is not an address.
+У правила должен быть адрес. Устное объяснение коллеги его не заменяет.
 
-Three kinds of truth, three homes. Decisions of meaning (what we build, for whom, in which voice) live in `docs/`. Tooling conventions (linter, formatter, versions) live in their config files; do not copy them into docs. Live data and status (users, orders, sensor states) live in the database; docs describe how it works, never what it currently says.
+Назначение продукта, аудитория и тон описаны в `docs/`. Правила инструментов, форматы и версии задаются в их конфигурации. Актуальные данные о пользователях, заказах, датчиках и других объектах хранятся в базе. Документация описывает устройство системы.
 
-## How to work
+## Как работать
 
-1. **Work in a worktree.** Every task has its own worktree under `_wt/`; `main/` is never edited by hand. How, in the Git section.
-2. **No task without a done criterion.** If there is no way to check that the task is done, ask. Do not start.
-3. **Spec before code.** Requirements, plan and design in one document before the first line of code. For every form in it, a page, a document, an API, a name, find who solved the same task best and take their frame. Search twice, in this order: first the leaders of your own field, what they use and whether a settled form exists; then the wide world, other industries and life outside software, because the best frame is often a mechanism from elsewhere, and this second pass is where an original transfer comes from. Look for a donor by the task it solves, not by the topic it is about. Invent from scratch only when you can say why no frame fits. Every reference found goes into `refs.md` in the same change, and to the human as a list in the answer; a reference that stays in the chat is lost work. The plan is ordered steps, not dates: a step is done when the steps it depends on are done.
-4. **Canon before code.** A rule changes in `docs/` first, then in code and tests, in the same change. Never "code now, docs later".
-5. **Tests hold the rules.** A rule that has already cost time or money gets a test. If you break a test, fix it before saying "done".
-6. **Prepare, do not execute, in risk zones.** See the table below. A human presses the button.
-7. **Report the outcome, not the effort.** Say what you did, what you did not do, and what you could not verify.
+1. **Отдельное рабочее дерево.** У каждой задачи своя папка в `_wt/`. Правила создания дерева описаны в разделе Git.
+2. **Критерий готовности.** До начала работы определи, как проверить результат. Если проверить его невозможно, уточни критерий.
+3. **Сначала спецификация.** До кода опиши требования, план и устройство решения в одном документе. Для страницы, документа, API или названия найди удачный пример по той же задаче. Сначала изучи сложившиеся подходы в своей области, затем практики других отраслей и повседневной жизни. Ищи по решаемой задаче. Разрабатывай с нуля, когда можешь объяснить, чем не подходят примеры. Добавляй найденные референсы в `refs.md` в том же изменении и перечисляй их в отчёте. Располагай шаги плана по зависимостям.
+4. **Сначала действующее правило.** Измени его в `docs/`, затем обнови код и тесты в том же изменении.
+5. **Тесты закрепляют правила.** Добавь тест для правила, нарушение которого уже стоило времени или денег. Исправь сломанный тест до завершения задачи.
+6. **Зоны риска.** Подготовь действие и оставь его выполнение владельцу. Подробности ниже.
+7. **Отчёт о результате.** Опиши выполненное, ограничения и то, что осталось непроверенным.
 
-Every write task walks the same steps, in this order. The mechanics are fixed; step 8 is where the human's lever sits.
+Для задачи на изменение выполняй шаги в этом порядке.
 
-| # | Step | What happens | Kind |
-|---|---|---|---|
-| 0 | Classify | conversation, read or write: decided before anything else | mechanics |
-| 1 | Preflight | in `main/`: status, fetch, fast-forward `main`; sweep the worktrees of merged tasks; a new worktree under `_wt/` from fresh `main` | mechanics |
-| 2 | Edit | only in that worktree, never in `main/` | mechanics |
-| 3 | Check | the check command from the Stack section; red means not done | mechanics |
-| 4 | Commit | at every whole step; only this task's changes, never a secret | mechanics |
-| 5 | Push | the task branch, never `main`; before the report, so the human gets a live link | mechanics |
-| 6 | Pull request | code always goes through one; a change that touches only docs and this file merges without it | mechanics |
-| 7 | Review | reread the diff as a reviewer; three things block: a bug on a path that moves money, access or data; a secret; a break of what worked | mechanics |
-| 8 | Merge | the human merges; on "ship" the agent merges itself once the check is green and no risk zone is touched | autonomy |
-| 9 | Sync and cleanup | fast-forward `main` in `main/`; remove the worktree and the branch, or leave that to the next task's preflight | mechanics |
-| 10 | Report | the block from the Report section, with the live link | mechanics |
+| № | Шаг | Что сделать | Кто действует |
+| --- | --- | --- | --- |
+| 0 | Классификация | Определи вид задачи | Агент |
+| 1 | Предварительная проверка | Проверь состояние `main/`, обнови ветку, убери рабочие деревья влитых задач и создай новое в `_wt/` | Агент |
+| 2 | Изменения | Работай в новом дереве | Агент |
+| 3 | Проверка | Запусти команду из раздела «Стек». Красный результат означает, что задача ещё не закончена | Агент |
+| 4 | Коммит | Фиксируй завершённые этапы. В коммит попадают изменения этой задачи | Агент |
+| 5 | Публикация ветки | До отчёта отправь ветку задачи, чтобы дать владельцу рабочую ссылку | Агент |
+| 6 | Запрос на слияние | Открой запрос для изменений кода. Для правок только в `docs/` и этом файле запрос не нужен | Агент |
+| 7 | Ревью | Проверь изменения на ошибки в работе с деньгами, доступом или данными, утечки секретов и поломки существующего поведения | Агент |
+| 8 | Слияние | Сливает владелец. По команде `ship` агент может влить ветку после зелёной проверки, если задача вне зон риска | Владелец или агент по команде |
+| 9 | Обновление и уборка | Обнови `main` без слияния с расхождением и убери дерево и ветку. Это можно сделать при следующей предварительной проверке | Агент |
+| 10 | Отчёт | Дай краткий отчёт с рабочей ссылкой | Агент |
 
-## Answers the human can use
+## Как отвечать владельцу
 
-- Start with what came out and whether it can be used. If the result is partial, name the limit and what it means in practice.
-- Plain full sentences. Translate a term, an error or a status into practical meaning where it appears; commands and logs come after, as proof.
-- Name who acts next. If the human has to do something, give one action, the place, and the expected result.
-- Tell a confirmed failure from something you could not check. Unverified is not done.
-- Answer in the language the human writes in; code, commands and names stay as they are.
+- Общайся с владельцем по-русски. Пиши инструкции, документацию и отчёты проекта на русском языке.
+- Сначала сообщи результат и можно ли им пользоваться. Если работа частичная, назови ограничение и его практическое последствие.
+- Пиши полными предложениями. Объясняй смысл терминов, ошибок и статусов, затем приводи команды и вывод для подтверждения.
+- Скажи, кто действует дальше. Если нужен шаг владельца, сформулируй одно действие, укажи место и ожидаемый результат.
+- Отделяй подтверждённый сбой от непроверенного. Завершение требует проверки.
+- Сохраняй исходное написание команд, путей, имён переменных, технических идентификаторов и дословных цитат.
 
 ## Git
 
-- **Layout.** A project is one folder with two things inside: `main/`, the repository, a clean mirror of the `main` branch on the remote, and `_wt/`, one worktree per task, each folder named after its branch. The default branch is `main`; a repository that arrived with `master` is renamed once, before anything else. Two pointer files sit next to them in the project folder, `AGENTS.md` and `CLAUDE.md`, so an agent opened at the project folder finds the rules in `main/`. After the first setup nothing is edited in `main/` by hand: it is only synced and cleaned. Every write task, one line of docs included, lives in its own worktree under `_wt/`.
-- `main` is reached only by merge. Code reaches `main` through a pull request that the human merges; if the human said "ship", the agent merges itself once the check is green (or there is no check yet) and no risk zone is touched. A change that touches only `docs/` and this file needs no pull request: the agent merges it into `main` itself. No remote yet? The same rules, merged locally; the remote and pull requests come with the first code. The one exception to "only by merge" is the first setup, which happens in `main/` itself: no repository yet? `git init -b main` in `main/`, build the setup there, one commit on `main`, and say so in the report.
-- Preflight for every write task, in `main/`: `git status`, `git fetch --prune` (skip if there is no remote), fast-forward `main`. If `main` is dirty or ahead of the remote, stop and say so. Then sweep the worktrees left by earlier tasks: `git worktree prune`, and every folder under `_wt/` whose branch is merged (gone from the remote, since the repository deletes a branch on merge; with no remote, already contained in `main`) and whose `git status` is clean is removed with `git worktree remove` and its branch deleted with `git branch -D` (a squash merge leaves the branch unmerged in git's eyes, so `-d` would refuse). A worktree with uncommitted or untracked files stays and is named in the report; more than seven worktrees left after the sweep, list them in the report. The sweep lives here, at the start, because the session that built a task is usually gone by the time its pull request is merged; the next task always comes, so the cleanup always happens. Then `git worktree add ../_wt/<branch> -b <branch> main`, and work only there: edits, install, the check, the dev server.
-- Branch name: `<agent>-<YYYY-MM-DD>-<topic>`, for example `codex-2026-09-02-signup-form` or `claude-2026-09-02-signup-form`. The worktree folder carries the same name.
-- Commit at every whole step. A commit is a point you can return to. Only this task's changes go in; never secrets, never someone else's work in progress.
-- Reread the diff as a reviewer, then push the branch and open the pull request. Three things block: a bug on a path that moves money, access or data; a secret in the files; a change that breaks something that worked. Style is not a finding.
-- After merge, if the session is still here: in `main/`, fast-forward `main`; remove the worktree and delete the branch. If it is not, the next task's preflight does it. The repository setting "Automatically delete head branches" is on from the first setup: it is how a later task tells a merged worktree from a live one.
+- **Структура.** В папке проекта находятся `main/` с репозиторием и `_wt/` с отдельными рабочими деревьями. Папка дерева называется как ветка. `main/` отражает состояние одноимённой ветки удалённого репозитория. Если проект пришёл с веткой `master`, один раз переименуй её в `main` перед началом настройки. Рядом с папками лежат указатели `AGENTS.md` и `CLAUDE.md` для входа в правила проекта. После первой настройки `main/` только обновляется и очищается. Любая правка делается в своём дереве.
+- **Слияние.** Изменения попадают в `main` через слияние. Изменения кода проходят через запрос на слияние, который принимает владелец. По команде `ship` агент может влить ветку, если проверка зелёная или её ещё нет и задача вне зон риска. Правки только в `docs/` и этом файле агент сливает сам. Пока нет удалённого репозитория, применяются те же правила для локального слияния. Исключение для первого запуска проекта: выполни `git init -b main` в `main/`, настрой проект в этой папке, сделай один коммит и сообщи об этом.
+- **Предварительная проверка.** В `main/` выполни `git status`, затем `git fetch --prune`, если настроен удалённый репозиторий, и обнови `main` без расхождения. Если `main` содержит изменения или опережает удалённую ветку, остановись и сообщи. Выполни `git worktree prune`. Чистые деревья влитых задач убирай через `git worktree remove`, ветки через `git branch -D`. После слияния со свёрткой коммитов команда `-d` может отказать. При настроенном удалённом репозитории признак слияния — удалённая ветка исчезла. При локальной работе проверь, что ветка вошла в `main`. Деревья с изменениями или неотслеживаемыми файлами оставляй и указывай в отчёте. Если после уборки осталось больше семи деревьев, перечисли их. Создай дерево командой `git worktree add ../_wt/<branch> -b <branch> main`. Правки, установку зависимостей, проверки и запуск выполняй в нём.
+- **Имя ветки.** Формат `<agent>-<YYYY-MM-DD>-<topic>`, например `codex-2026-09-02-signup-form` или `claude-2026-09-02-signup-form`. Имя папки совпадает с веткой.
+- **Коммиты.** Фиксируй каждый завершённый этап. Включай только изменения этой задачи. Секреты и чужая незавершённая работа остаются вне коммита.
+- **Ревью.** Перечитай изменения перед отправкой ветки и созданием запроса на слияние. Блокирующие проблемы: сбой на пути денег, доступа или данных, секрет в файлах либо поломка существующего поведения. Стилевые замечания слияние не блокируют.
+- **После слияния.** Если сессия продолжается, обнови `main` без расхождения, убери рабочее дерево и ветку. Иначе это сделает следующая предварительная проверка. Настройка репозитория «Automatically delete head branches» позволяет отличить влитую задачу от открытой.
 
-## Stack
+## Стек
 
-What this project is made of and the two commands every agent needs. Filled in at setup, changed by replacement when the stack changes. No code yet? Write "none yet" in all three lines; do not invent a check for a project that has nothing to check.
+Здесь записаны состав проекта и две команды для работы. Заполни при настройке и обновляй при смене стека. Если кода ещё нет, укажи это во всех трёх строках.
 
-- Made of: Node.js 24 LTS and pnpm, TypeScript, Next.js App Router, React, Tailwind CSS, Convex, Prettier, ESLint and Vitest. Target hosting is Vercel.
-- Check: `pnpm check`
-- Run: `pnpm dev` → http://localhost:3000
+- Стек проекта — Node.js 24 LTS, pnpm, TypeScript, Next.js App Router, React, Tailwind CSS, Convex, Prettier, ESLint и Vitest. Целевая площадка развёртывания — Vercel.
+- Проверка — `pnpm check`.
+- Запуск — `pnpm dev`, адрес http://localhost:3000.
 
-## The check
+## Проверка
 
-Run the check command from the Stack section before every commit. Red means not done, whatever the reason. A warning that was already there is not a reason to call a human.
+Запускай команду из раздела «Стек» перед каждым коммитом. При красном результате задача остаётся открытой. Ранее известное предупреждение само по себе не требует участия владельца.
 
-## Risk zones: prepare, do not execute
+## Зоны риска
 
-| Always | Ask first | Never |
-|---|---|---|
-| work in a branch, write the spec, run the check, report | anything that moves money, touches keys or access, stores or sends personal data, publishes outside the repository, changes production settings | delete data, rewrite someone else's changes, force-push to `main`, put secrets into files or logs, ask for a secret in the chat, print a secret from any file or command output, leave working files (screenshots, logs, dumps) inside the repository |
+| Разрешено | Сначала спроси владельца | Запрещено |
+| --- | --- | --- |
+| Работать в ветке, писать спецификацию, запускать проверку, сообщать результат | Управлять деньгами, ключами или доступом, хранить или отправлять персональные данные, публиковать за пределами репозитория, менять настройки рабочего окружения продукта | Удалять данные, переписывать чужие изменения, выполнять принудительную отправку в `main`, записывать секреты в файлы или логи, запрашивать секрет в чате, печатать секрет из файла или команды, оставлять в репозитории рабочие снимки, логи и дампы |
 
-"Ask first" means: do everything up to the button, then stop and hand over one line with the choice. Do not start the discussion in the middle of the work.
+Когда нужно решение владельца, подготовь всё до действия. Первой строкой напиши одно действие с глагола. Затем дай ссылку на нужную страницу с последовательностью нажатий и скажи, что сообщить после выполнения. При необходимости добавь до двух строк о состоянии. Если владелец прислал снимок, первой строкой скажи, та ли это страница, второй укажи следующий шаг.
 
-A stop for the human has one shape. First line: the one action, starting with a verb; nothing above it. Then where, as a clickable link to the exact page and the clicks in order (menu, tab, button). Then what to say back when it is done. Below that, at most two lines about the state. No history, no options, no "state so far". When the human answers with a screenshot, the first line says whether it is the right page and the second gives the next click.
+Владелец помещает секрет в настройки площадки или в локальный файл ключей. Агент проверяет наличие переменной по имени. Используй `--force` при наличии незакоммиченных изменений только с разрешения владельца.
 
-A secret never passes through the chat. The human puts it where it lives: the host's settings page, or the local keys file. The agent checks by the variable's name and never asks for or prints the value. `--force` only on a dirty tree, and only with the human's permission.
+## Решения
 
-## Decisions
+Решение — выбор, который можно пересмотреть. Запиши его в `docs/journal.md` с постоянным идентификатором.
 
-A decision is a choice that could be reopened tomorrow. It is recorded in `docs/journal.md` as an entry with a stable name:
+```markdown
+## 2026-09-02 15:01 · <agent> · ⚖️ signup-without-password · Вход по ссылке из письма
 
-```
-## 2026-09-02 15:01 · <agent> · ⚖️ signup-without-password · Sign-up by email link only
-
-**Decided.** ...
-**Rejected.** ... and why.
-**Owner's words.** "..."
+**Решили.** ...
+**Отклонили.** ... и почему.
+**Слова владельца.** «...»
 ```
 
-"Owner's words" is a quote from the human. If no human spoke and the task came as a pasted prompt, quote its first sentence.
+«Слова владельца» — дословная цитата. Если задача пришла как вставленный текст, процитируй его первое предложение.
 
-Rules around decisions:
+- У правила одно место. В остальных документах веди на него ссылкой.
+- При изменении правила замени его текст в том же коммите. История остаётся в журнале и Git.
+- Прежде чем предложить изменить архитектуру, адреса, схему данных или процесс, прочитай журнал этой части проекта. Вернуться к принятому решению можно по просьбе владельца.
+- Для отложенного решения зафиксируй событие, после которого к нему вернуться.
+- Запиши в журнале ход рассуждений, который повлиял на выбор.
 
-- One rule has one home. Other documents link to it; they do not copy it.
-- The canon changes by replacement. The old rule is deleted in the same commit; history lives in the journal and in git.
-- Before proposing a change to architecture, URLs, data schema or process, read the journal for that part of the project. Decided questions are not reopened without the owner asking.
-- A "not now" is recorded with the event that reopens it, not a date.
-- Thinking that happened in chat and is not in the journal is unfinished work, like code without a commit.
+Если нарушено письменное правило, сначала исправь причину. Добавь недостающее правило, перенеси его на правильное место или сделай его доступным из точки входа в задачу.
 
-When you find that you acted against a written rule, fix the cause before the symptom, top down: the rule is not written, write it; it is written in the wrong place, move it; it is written but nobody found it, make it findable from the place where the task starts. "I will be more careful" is not a fix.
+## Структура
 
-## Structure
+Восемь элементов на одном уровне — повод проверить группировку. Объединяй связанные вещи по смыслу. Два однотипных файла — повод уточнить, нужна ли для них папка с `README.md`.
 
-Seven is a trigger, not a target. Fewer things is better; a level should be readable at one glance. When the eighth file, folder, table, variable or script appears at one level, raise the question of grouping, and group only by meaning, never for the number. Two files of the same kind at one level is an early warning: ask whether they want a folder with a `README.md`.
+Держи `docs/README.md` в пределах одной страницы. Если раздел разрастается, вынеси его в отдельный документ.
 
-`docs/README.md` stays at one page. If it grows, something under it wants its own folder.
+## Работа без участия человека
 
-## Production
+Форма, вебхук, задача по расписанию, интеграция или новый источник данных, которые действуют без человека, в одном изменении получают четыре составляющие.
 
-Anything that will run without a human, a form, a webhook, a scheduled job, an integration, a new data source, is born with four things in one change:
+1. Сам работающий элемент.
+2. Описание в `docs/`: откуда он берёт данные, куда пишет и какие есть ограничения.
+3. Видимый статус на новой или существующей странице.
+4. Внешнюю проверку, которая явно сообщает о сбое, например когда форма не отображается или адрес не отвечает кодом 200.
 
-1. the element itself;
-2. its canon in `docs/`: where the input comes from, where it writes, known edges;
-3. its glass: a place where its status is visible, a page or a line on an existing page;
-4. its self-heal: an outside check that fails loudly when the element is broken ("the form renders and the endpoint answers 200"), not a business metric.
+Правило относится к новым потокам данных или денег. Содержание и вёрстка сами по себе под него не подпадают.
 
-Content and layout without a new flow of data or money are outside this rule.
+## Отчёт
 
-## Report
+В конце задачи на изменение используй этот блок. Пустые строки отчёта можно опустить.
 
-Every write task ends with the same block, so the human can read it in ten seconds. A lane with nothing to say is left out.
-
-```
+```text
 ---
-🧭 next · one step that moves the project most, and why
-📚 docs · the files in docs/ this task relied on, one per line under the lane
-⚖️ compute · who did the work: <agent> 100% solo, or the split between agents
-✅ merged · <commit or pull request> · N files +X/-Y
-   <path> +a/-b, one per line; a journal entry carries its title: docs/journal.md +12/-0 · «name of the entry»
-🌐 where to look
-   <address>, one per line: local · preview · production
-🛂 passport · element ✅ · canon ✅ · glass ✅ · self-heal ⬜ (only when something will run without a human)
-⚠️ not verified · what you could not check and why, or "nothing"
+🧭 дальше · одно действие и зачем оно нужно
+📚 документы · использованные файлы из docs/, по одному на строку
+⚖️ участие · агент и доля работы или распределение между агентами
+✅ влито · <коммит или запрос на слияние> · N файлов +X/-Y
+   <путь> +a/-b, по одному на строку. Для журнала добавь название записи
+🌐 где смотреть
+   <адрес>, по одному на строку · локально · предпросмотр · рабочая среда
+🛂 готовность · элемент ✅ · правила ✅ · видимый статус ✅ · внешняя проверка ⬜
+⚠️ не проверено · что и почему
 ```
 
-The git lane is one of: `✅ merged · …` · `🔀 pull request #N · check green, waiting for the human` · `📝 committed (first setup only) · <commit>` · `⛔ blocked · why`. The files under it come from `git diff --stat`, never from memory.
+Строка о Git показывает один из статусов: «влито», «запрос на слияние, ожидает владельца», «первый коммит» или «заблокировано». Сведения о файлах бери из `git diff --stat`. Строка о готовности нужна для элементов, которые работают без человека.
 
-## The loop
+## Цикл работы
 
-task in words → work → acceptance by the criterion → ship → observe → next task
+Задача словами → работа → приёмка по критерию → выпуск → наблюдение → следующая задача.
 
-Every unit of work is one full turn of this loop. The same loop runs at every scale: a feature, a product, a business zone, the company. Observation of the last turn is where the next task comes from.
+Каждая задача проходит весь цикл. Он одинаков для функции, продукта, области работы и компании. Наблюдение за последним выпуском помогает выбрать следующую задачу.
 
 ---
 
-Based on [Spec-Driven Company](https://github.com/eugeneshilow/spec-driven-company) by Eugene Shilov, CC BY 4.0. Keep this line when you copy the file.
+На основе [Spec-Driven Company](https://github.com/eugeneshilow/spec-driven-company) Евгения Шилова, CC BY 4.0. Сохраняйте эту строку при копировании файла.

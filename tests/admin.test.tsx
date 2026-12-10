@@ -11,7 +11,7 @@ vi.mock("next/server", async (importOriginal) => ({
   connection: async () => {},
 }));
 
-test("the admin redirects guests and shows the first decision to authenticated scripts", async () => {
+test("the admin redirects guests and serves the dashboard and decision list to authenticated scripts", async () => {
   let password: string | undefined;
   try {
     password = parseEnv(await readFile(".env.local", "utf8")).ADMIN_PASSWORD;
@@ -37,7 +37,19 @@ test("the admin redirects guests and shows the first decision to authenticated s
     expect(authenticated.status).toBe(200);
     expect(authenticated.headers.has("location")).toBe(false);
 
-    const html = renderToStaticMarkup(await AdminPage());
+    const params = Promise.resolve({});
+    const dashboard = renderToStaticMarkup(
+      await AdminPage({ params, searchParams: Promise.resolve({}) }),
+    );
+    expect(dashboard).toContain("Пульт производства «Завод»");
+    expect(dashboard).toContain("Таблица → приложение");
+    expect(dashboard).toContain("Требует внимания");
+    const html = renderToStaticMarkup(
+      await AdminPage({
+        params,
+        searchParams: Promise.resolve({ view: "documents" }),
+      }),
+    );
     const decisions = html.match(
       /<ul\b[^>]*\bdata-testid="decisions"[^>]*>([\s\S]*?)<\/ul>/,
     )?.[1];
